@@ -220,6 +220,7 @@ URL base: veja a seção [App Flutter](#app-flutter-url-da-api). Nas chamadas au
 | Recurso | Rotas |
 | --- | --- |
 | Imóveis | `GET /imoveis` (busca e filtros), `GET /imoveis/{id}`, `POST /imoveis`, `PUT/PATCH /imoveis/{id}`, `DELETE /imoveis/{id}` |
+| Localização | `GET /maps/geocode?address=`, `GET /imoveis/{id}/location` |
 | Fotos do imóvel | `POST /imoveis/{id}/fotos` (multipart, até 10 fotos de 10 MB), `DELETE /imoveis/{id}/fotos/{foto}`, `PATCH /imoveis/{id}/fotos/{foto}/principal` |
 | Imóveis do locador | `GET /landlord/imoveis` |
 | Favoritos | `GET /favoritos`, `GET /favoritos/pesquisar?busca=`, `POST /favoritos/{imovel}`, `DELETE /favoritos/{imovel}` |
@@ -230,6 +231,10 @@ URL base: veja a seção [App Flutter](#app-flutter-url-da-api). Nas chamadas au
 | Preferências de notificação | `GET /notification-preferences`, `PATCH /notification-preferences` |
 
 Lista completa e atualizada: `docker compose exec api php artisan route:list --path=api`.
+
+### Localização gratuita — OpenStreetMap
+
+A geocodificação usa o Nominatim/OpenStreetMap, sem chave de API ou cartão. Configure `NOMINATIM_USER_AGENT` com um contato real; a rota de geocodificação mantém resultados em cache e limita consultas externas. O aplicativo deve apresentar a atribuição `© OpenStreetMap contributors` ao exibir esses dados.
 
 ### Papéis
 
