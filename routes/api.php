@@ -9,6 +9,7 @@ use App\Http\Controllers\Api\LandlordRequestController;
 use App\Http\Controllers\Api\NotificationController;
 use App\Http\Controllers\Api\NotificationPreferenceController;
 use App\Http\Controllers\Api\ProfileController;
+use App\Http\Controllers\Api\PropertyLocationController;
 use App\Http\Controllers\FavoritoController;
 use Illuminate\Support\Facades\Route;
 
@@ -99,3 +100,7 @@ Route::middleware('auth:sanctum')->prefix('bookings')->group(function (): void {
     Route::get('/{booking}/status', [BookingController::class, 'status']);
     Route::get('/{booking}', [BookingController::class, 'show']);
 });
+
+// Localização pública dos imóveis e busca de coordenadas via OpenStreetMap.
+Route::get('/maps/geocode', [PropertyLocationController::class, 'geocode'])->middleware('throttle:30,1');
+Route::get('/imoveis/{imovel}/location', [PropertyLocationController::class, 'show']);
